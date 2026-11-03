@@ -159,12 +159,15 @@ func (c *CertificatesController) Post() {
 }
 
 // @router /certificates/revoke/:key [get]
+// @Param    key      path     string     true      "Common name of the certificate"
+// @Param    serial   query    string     true      "Serial number of the certificate"
+// @Param    tfaname  query    string     false     "Name of the TFA profile to remove"
 func (c *CertificatesController) Revoke() {
 	c.TplName = "certificates.html"
 	flash := web.NewFlash()
 	name := c.GetString(":key")
-	serial := c.GetString(":serial")
-	tfaname := c.GetString(":tfaname")
+	serial := c.GetString("serial")
+	tfaname := c.GetString("tfaname")
 	if err := lib.RevokeCertificate(name, serial, tfaname); err != nil {
 		logs.Error(err)
 		//flash.Error(err.Error())
@@ -186,12 +189,15 @@ func (c *CertificatesController) Restart() {
 //:serial/:tfaname
 
 // @router /certificates/burn/:key [get]
+// @Param    key      path     string     true      "Common name of the certificate"
+// @Param    serial   query    string     true      "Serial number of the certificate"
+// @Param    tfaname  query    string     false     "Name of the TFA profile to remove"
 func (c *CertificatesController) Burn() {
 	c.TplName = "certificates.html"
 	flash := web.NewFlash()
 	CN := c.GetString(":key")
-	serial := c.GetString(":serial")
-	tfaname := c.GetString(":tfaname")
+	serial := c.GetString("serial")
+	tfaname := c.GetString("tfaname")
 	logs.Info("Controller: Burning certificate with parameters: CN=%s, serial=%s, tfaname=%s", CN, serial, tfaname)
 	if err := lib.BurnCertificate(CN, serial, tfaname); err != nil {
 		logs.Error(err)
@@ -207,13 +213,17 @@ func (c *CertificatesController) Burn() {
 //:localip/:serial/:tfaname
 
 // @router /certificates/renew/:key [get]
+// @Param    key      path     string     true      "Common name of the certificate"
+// @Param    localip  query    string     false     "Client's local IP address"
+// @Param    serial   query    string     true      "Serial number of the certificate"
+// @Param    tfaname  query    string     false     "Name of the TFA profile to remove"
 func (c *CertificatesController) Renew() {
 	c.TplName = "certificates.html"
 	flash := web.NewFlash()
 	name := c.GetString(":key")
-	localip := c.GetString(":localip")
-	serial := c.GetString(":serial")
-	tfaname := c.GetString(":tfaname")
+	localip := c.GetString("localip")
+	serial := c.GetString("serial")
+	tfaname := c.GetString("tfaname")
 	if err := lib.RenewCertificate(name, localip, serial, tfaname); err != nil {
 		logs.Error(err)
 		//flash.Error(err.Error())

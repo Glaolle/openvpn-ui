@@ -107,20 +107,20 @@
                   {{end}}
                     <td class="align-middle">
                   {{ if and (eq .Revocation "") (ne .Details.CN "") (eq .EntryType "V") }}
-                      <a href='{{urlfor "CertificatesController.Renew" ":key" .Details.CN ":localip" .Details.LocalIP ":serial" .Serial ":tfaname" .Details.TFAName}}' class="btn btn-primary btn-sm" title="Renew" style="font-size: 80%;">Renew</a>
+                       <a href='{{urlfor "CertificatesController.Renew" ":key" .Details.CN "localip" .Details.LocalIP "serial" .Serial "tfaname" .Details.TFAName}}' class="btn btn-primary btn-sm" title="Renew" style="font-size: 80%;">Renew</a>
                   {{else}}
                       <a class="btn btn-secondary btn-sm" disabled>Renew</a>
                   {{end}}
 
                   {{ if and (eq .Revocation "") (ne .Details.CN "") (eq .EntryType "V") }}
-                      <a href='{{urlfor "CertificatesController.Revoke" ":key" .Details.CN ":serial" .Serial ":tfaname" .Details.TFAName}}' class="btn btn-warning btn-sm" title="Revoke" style="font-size: 80%;">Revoke</a>
+                       <a href='{{urlfor "CertificatesController.Revoke" ":key" .Details.CN "serial" .Serial "tfaname" .Details.TFAName}}' class="btn btn-warning btn-sm" title="Revoke" style="font-size: 80%;">Revoke</a>
                   {{else}}
                       <a class="btn btn-secondary btn-sm" disabled>Revoke</a>
                   {{end}}
                   {{ if and (eq .Revocation "") (eq .EntryType "V")}}
                       <a class="btn btn-secondary btn-sm" disabled>Delete</a>
                   {{else}}
-                      <a href='{{urlfor "CertificatesController.Burn" ":key" .Details.CN ":serial" .Serial ":tfaname" .Details.TFAName}}' class="btn btn-danger btn-sm" title="Burn" style="font-size: 80%;">Delete</a>
+                       <a href='{{urlfor "CertificatesController.Burn" ":key" .Details.CN "serial" .Serial "tfaname" .Details.TFAName}}' class="btn btn-danger btn-sm" title="Burn" style="font-size: 80%;">Delete</a>
                   {{end}}
                     </td>
               </tr>
