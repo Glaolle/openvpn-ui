@@ -8,7 +8,7 @@
 
 <div class="row">
   <div class="col-md-12">
-    <div class="card">
+    <div class="card card-primary">
       <div class="card-header">
         <h3 class="card-title">
           {{ if eq (printf "%d" $.SettingsC.FuncMode) "1" }}2FA Authorisation is <b style="color: #00a65a;">Enabled</b>{{ else }}Client Certificates{{ end }}
@@ -90,19 +90,19 @@
                       <p class="text-muted" style="font-size: 70%;">{{ .Serial }}</p>
                     </td-->
                   {{if and (eq .Revocation "") (not .IsExpiring) (eq .EntryType "V")}}
-                    <td>
+                    <td class="align-middle">
                       <a class="btn btn-success btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.CN }}</b></a>
-                      <a class="btn btn-success btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.Email }}</b></a>
+                      <!-- <a class="btn btn-success btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.Email }}</b></a> -->
                     </td>
                   {{else if and (eq .Revocation "") .IsExpiring (eq .EntryType "E")}}
                     <td>
                       <a class="btn btn-warning btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.CN }}</b></a>
-                      <a class="btn btn-warning btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.Email }}</b></a>
+                      <!-- <a class="btn btn-warning btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.Email }}</b></a> -->
                     </td>
                   {{else}}
                     <td>
                       <a class="btn btn-danger btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.CN }}</b></a>
-                      <a class="btn btn-danger btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.Email }}</b></a>
+                      <!-- <a class="btn btn-danger btn-sm" style="font-size: 80%;" data-bs-toggle="modal" data-bs-target="#{{ cssid .Details.CN }}-modal"><b style="font-size: 80%;">{{ .Details.Email }}</b></a> -->
                     </td>
                   {{end}}
                     <td class="align-middle">
@@ -335,7 +335,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card card-primary">
   <div class="card-header">
     <h3 class="card-title">OpenVPN Server Control</h3>
     <div class="card-tools">
@@ -348,8 +348,8 @@
     <span class="text-muted">If you are revoking Certificate, don't forget to restart OpenVPN Server to disconnect all active client sessions and make revocation to take the effect.<br/></span><br>
     <a href="javascript:void(MyAPP.Restart('SIGUSR1'))"  class="btn btn-warning btn-primary" style="width: 145px;" title="Conditional Restart (SIGUSR1)">Restart Server</a>
     &nbsp; OpenVPN Server Conditional Restart to reinitiate all active client sessions. <br><br>
-    <a href="{{urlfor "CertificatesController.Restart"}}" class="btn btn-danger btn-primary" style="width: 145px;" title="Restart OpenVPN container">Restart Container</a> 
-    &nbsp; OpenVPN Container Restart to re-apply Firewall rules and restart OpenVPN Server. Will take more time than regular Restart. 
+    <!-- <a href="{{urlfor "CertificatesController.Restart"}}" class="btn btn-danger btn-primary" style="width: 145px;" title="Restart OpenVPN container">Restart Container</a> 
+    &nbsp; OpenVPN Container Restart to re-apply Firewall rules and restart OpenVPN Server. Will take more time than regular Restart.  -->
   </div>
   <!-- /.box-footer -->
 </div>

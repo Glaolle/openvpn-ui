@@ -1,10 +1,5 @@
+.vscode/
 data.db
-.DS_Store
-openvpn/
-easy-rsa/pki/vars
-easy-rsa/easy-rsa.vars
-easy-rsa/pki/index.txt
-build/qrencode
+openvpn-ui
 openvpn-ui.tar.gz
-qrencode
 KODA.md

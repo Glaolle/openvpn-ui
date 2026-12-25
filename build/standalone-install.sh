@@ -143,7 +143,7 @@ then
     # Set environment variables
     export GO111MODULE='auto'
     export CGO_ENABLED=1
-    export CC=musl-gcc 
+    export CC=musl-gcc
 
     # Packing openvpn-ui
     cd ../
@@ -151,8 +151,6 @@ then
     # Execute bee pack
     export PATH=$PATH:$(go env GOPATH)/bin
     go env -w GOFLAGS="-buildvcs=false"
-#    source ~/.bashrc
-#    bee version
     bee pack -exr='^vendor|^ace.tar.bz2|^data.db|^build|^README.md|^docs'
 fi
 

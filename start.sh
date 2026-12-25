@@ -3,12 +3,12 @@
 set -e
 
 # Directory where OpenVPN configuration files are stored
-OPENVPN_DIR=$(grep -E "^OpenVpnPath\s*=" /opt/openvpn-ui/conf/app.conf | cut -d= -f2 | tr -d '"' | tr -d '[:space:]')
+OPENVPN_DIR=$(grep -E "^OpenVpnPath\s*=" ./conf/app.conf | cut -d= -f2 | tr -d '"' | tr -d '[:space:]')
 echo "Init. OVPN path: $OPENVPN_DIR"
-EASY_RSA=$(grep -E "^EasyRsaPath\s*=" /opt/openvpn-ui/conf/app.conf | cut -d= -f2 | tr -d '"' | tr -d '[:space:]')
+#EASY_RSA=$(grep -E "^EasyRsaPath\s*=" ./conf/app.conf | cut -d= -f2 | tr -d '"' | tr -d '[:space:]')
 
 # Change to the OpenVPN GUI directory
-cd /opt/openvpn-ui
+#cd /opt/openvpn-ui
 
 # If the provisioned file does not exist in the OpenVPN directory, prepare the certificates and create the provisioned file
 if [ ! -f $OPENVPN_DIR/.provisioned ]; then
@@ -25,11 +25,11 @@ if [ ! -f $OPENVPN_DIR/.provisioned ]; then
 #set_var EasyRSAReqProvince	"KY"
 #set_var EasyRSAReqCity		"Kyiv"
 #set_var EasyRSAReqOrg		"SweetHome"
-#set_var EasyRSAReqEmail		"sweet@home.net"
+#set_var EasyRSAReqEmail	"sweet@home.net"
 #set_var EasyRSAReqOu		"MyOrganizationalUnit"
 #set_var EasyRSAReqCn		"server"
 #set_var EasyRSAKeySize		2048
-#set_var EasyRSACaExpire		3650
+#set_var EasyRSACaExpire	3650
 #set_var EasyRSACertExpire	825
 #set_var EasyRSACertRenew	30
 #set_var EasyRSACrlDays		180

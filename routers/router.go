@@ -42,7 +42,7 @@ func Init(configDir string) {
 		web.NSRouter("/dangerzone", &controllers.DangerController{}),
 		web.NSRouter("/dangerzone/pki/delete/:key", &controllers.DangerController{}, "post:DeletePKI"),
 		web.NSRouter("/dangerzone/pki/init/:key", &controllers.DangerController{}, "post:InitPKI"),
-		web.NSRouter("/dangerzone/container/restart/:key", &controllers.DangerController{}, "post:RestartContainer"),
+		// web.NSRouter("/dangerzone/container/restart/:key", &controllers.DangerController{}, "post:RestartContainer"),
 
 		web.NSRouter("/ov/config/edit", &controllers.OVConfigController{ConfigDir: configDir}, "post:Edit"),
 		web.NSRouter("/ov/clientconfig/edit", &controllers.OVClientConfigController{ConfigDir: configDir}, "post:Edit"),

@@ -12,11 +12,11 @@ type Settings struct {
 	Id      int64
 	Profile string `orm:"size(64);unique" form:"Profile" valid:"Required;"`
 
-	MIAddress string `orm:"size(64);unique" form:"MIAddress" valid:"Required;"`
-	MINetwork string `orm:"size(64);unique" form:"MINetwork" valid:"Required;"`
-
+	MIAddress    string `orm:"size(64);unique" form:"MIAddress" valid:"Required;"`
+	MINetwork    string `orm:"size(64);unique" form:"MINetwork" valid:"Required;"`
 	OVConfigPath string `orm:"size(64);unique" form:"OVConfigPath" valid:"Required;"`
 	EasyRSAPath  string `orm:"size(64);unique" form:"EasyRSAPath" valid:"Required;"`
+	// ScriptsPath  string `orm:"size(256)" form:"ScriptsPath" valid:"Required;"`
 
 	AutoPrefix string `orm:"size(64);unique" form:"AutoPrefix" valid:"Required;"`
 

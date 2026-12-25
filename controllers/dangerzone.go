@@ -62,21 +62,21 @@ func (c *DangerController) InitPKI() {
 	//	c.Redirect(c.URLFor("DangerController.Get"), 302)
 }
 
-// @router /container/restart [RestartContainer]
-func (c *DangerController) RestartContainer() {
-	c.TplName = "maintenance.html"
-	flash := web.NewFlash()
-	name := c.GetString(":key")
-	//logs.Info("Controller: Restarting:", name)
-	if err := lib.RestartContainer(name); err != nil {
-		logs.Error("Error restarting container:", err)
-		//	logs.Error("Stack trace:", string(debug.Stack()))
-		flash.Error("%s", err.Error())
-		flash.Store(&c.Controller)
-	} else {
-		flash.Success("%s", "Success! Container \""+name+"\" has been restarted")
-		flash.Store(&c.Controller)
-	}
-	c.Data["Flash"] = flash.Data
-	//logs.Info("Flash message stored:", flash.Data)
-}
+// // @router /container/restart [RestartContainer]
+// func (c *DangerController) RestartContainer() {
+// 	c.TplName = "maintenance.html"
+// 	flash := web.NewFlash()
+// 	name := c.GetString(":key")
+// 	//logs.Info("Controller: Restarting:", name)
+// 	if err := lib.RestartContainer(name); err != nil {
+// 		logs.Error("Error restarting container:", err)
+// 		//	logs.Error("Stack trace:", string(debug.Stack()))
+// 		flash.Error("%s", err.Error())
+// 		flash.Store(&c.Controller)
+// 	} else {
+// 		flash.Success("%s", "Success! Container \""+name+"\" has been restarted")
+// 		flash.Store(&c.Controller)
+// 	}
+// 	c.Data["Flash"] = flash.Data
+// 	//logs.Info("Flash message stored:", flash.Data)
+// }

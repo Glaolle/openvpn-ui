@@ -1,9 +1,9 @@
 package models
 
 import (
-	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/beego/beego/v2/client/orm"
 	"github.com/beego/beego/v2/core/logs"
@@ -47,13 +47,15 @@ func InitDB() {
 }
 
 func CreateDefaultUsers() {
-	hash, err := passlib.Hash(os.Getenv("OPENVPN_ADMIN_PASSWORD"))
+	//	hash, err := passlib.Hash(os.Getenv("OPENVPN_ADMIN_PASSWORD"))
+	hash, err := passlib.Hash("123")
 	if err != nil {
 		logs.Error("Unable to hash password", err)
 	}
 	user := User{
-		Id:       1,
-		Login:    os.Getenv("OPENVPN_ADMIN_USERNAME"),
+		Id: 1,
+		//		Login:    os.Getenv("OPENVPN_ADMIN_USERNAME"),
+		Login:    "admin",
 		IsAdmin:  true,
 		Name:     "Administrator",
 		Email:    "root@localhost",
@@ -93,13 +95,19 @@ func CreateDefaultSettings() (*Settings, error) {
 		return nil, err
 	}
 
+	// scriptsPath, err := web.AppConfig.String("ScriptsPath")
+	// if err != nil {
+	// 	return nil, err
+	// }
+
 	s := Settings{
 		Profile:      "default",
 		MIAddress:    miAddress,
 		MINetwork:    miNetwork,
 		OVConfigPath: ovConfigPath,
 		EasyRSAPath:  easyRSAPath,
-		AutoPrefix:   autoPrefix,
+		// ScriptsPath:  scriptsPath,
+		AutoPrefix: autoPrefix,
 		//	ServerAddress:     serverAddress,
 		//	OpenVpnServerPort: serverPort,
 	}
@@ -121,8 +129,9 @@ func CreateDefaultOVConfig(configDir string, ovConfigPath string, address string
 	c := OVConfig{
 		Profile: "default",
 		Config: config.Config{
-			FuncMode:                 0, // 0 = standard authentication (cert, cert + password), 1 = 2FA authentication (cert + OTP)
-			Management:               fmt.Sprintf("%s %s", address, network),
+			FuncMode: 0, // 0 = standard authentication (cert, cert + password), 1 = 2FA authentication (cert + OTP)
+			//Management:               fmt.Sprintf("%s %s", address, network),
+			Management:               strings.Replace(address, ":", " ", 1),
 			ScriptSecurity:           "",
 			UserPassVerify:           "",
 			Device:                   "tun",
@@ -131,8 +140,8 @@ func CreateDefaultOVConfig(configDir string, ovConfigPath string, address string
 			OVConfigTopology:         "subnet",
 			Keepalive:                "10 120",
 			MaxClients:               100,
-			OVConfigUser:             "nobody",
-			OVConfigGroup:            "nogroup",
+			OVConfigUser:             "user nobody",
+			OVConfigGroup:            "user nogroup",
 			OVConfigClientConfigDir:  "/etc/openvpn/server/ccd",
 			IfconfigPoolPersist:      "pki/ipp.txt",
 			Ca:                       "pki/ca.crt",
@@ -144,7 +153,7 @@ func CreateDefaultOVConfig(configDir string, ovConfigPath string, address string
 			TLSMinVersion:            "tls-version-min 1.2",
 			TLSRemoteCert:            "remote-cert-tls client",
 			Cipher:                   "AES-256-GCM",
-			OVConfigNcpCiphers:       "AES-256-GCM:AES-192-GCM:AES-128-GCM",
+			OVConfigNcpCiphers:       "AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305",
 			Auth:                     "SHA512",
 			Server:                   "server 10.0.70.0 255.255.255.0",
 			Route:                    "route 10.0.71.0 255.255.255.0",
